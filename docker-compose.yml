@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  kms:
+    build: .
+    container_name: kms-server
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+      - HF_ENDPOINT=https://hf-mirror.com
+    restart: unless-stopped

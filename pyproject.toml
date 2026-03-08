@@ -1,0 +1,56 @@
+[project]
+name = "kms"
+version = "0.1.0"
+description = "Knowledge Management System with high-quality RAG (Small-to-Big + Hybrid + Rerank)"
+requires-python = ">=3.11"
+dependencies = [
+    # Core
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "typer>=0.12",
+    "rich>=13.0",
+
+    # LLM / Embeddings
+    "langchain-core>=0.3",
+    "langchain-openai>=0.2",
+    "langchain-anthropic>=0.2",
+    "langchain-ollama>=0.2",
+
+    # Vector DB
+    "chromadb>=0.5",
+
+    # BM25
+    "rank-bm25>=0.2.2",
+
+    # Rerankers
+    "sentence-transformers>=3.0",
+
+    # Document loading
+    "pymupdf>=1.24",
+    "beautifulsoup4>=4.12",
+    "ebooklib>=0.18",
+    "lxml>=4.9",  # Required by ebooklib
+
+    # Tokenization
+    "tiktoken>=0.7",
+
+    # API
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+cohere = ["cohere>=5.0"]
+jina = ["jina>=3.0"]
+
+[project.scripts]
+kms = "kms.cli:app"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

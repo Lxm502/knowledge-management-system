@@ -1,0 +1,38 @@
+# Knowledge Management System (KMS) - 依赖包
+# conda activate LangGraph_env
+# cd C:\Users\99569\AllPythonFiles\Knowledge Management System（KMS）
+# 运行服务器：uvicorn kms.api.app:app --host 0.0.0.0 --port 8001
+
+# 核心依赖
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+rich
+pyyaml
+
+# 数据处理
+numpy
+rank_bm25
+tiktoken
+chromadb
+
+# LangChain 依赖
+langchain
+langchain-community
+langchain-openai
+
+# HuggingFace 本地模型依赖
+sentence-transformers
+torch
+
+# 文档处理
+python-multipart
+pymupdf
+beautifulsoup4
+ebooklib
+python-docx
+
+# 工具库
+pathlib

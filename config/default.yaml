@@ -1,0 +1,67 @@
+# KMS default configuration
+
+# LLM configuration (Qwen via DashScope OpenAI-compatible API)
+llm:
+  provider: "openai" # openai | anthropic | ollama
+  model: "qwen3.5-plus"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key_env: "DASHSCOPE_API_KEY"
+  temperature: 0.3
+  max_tokens: 2048
+
+# Embedding configuration
+embedding:
+  provider: "huggingface" # openai | ollama | huggingface
+  model: "BAAI/bge-m3"  # HuggingFace repo ID，会自动使用本地缓存
+  dimension: 1024
+  base_url: null
+  api_key_env: null
+
+# Reranker configuration
+reranker:
+  provider: "cross-encoder" # none | cross-encoder | cohere
+  model: "BAAI/bge-reranker-v2-m3"  # HuggingFace repo ID
+  api_key_env: null
+
+# Chunking configuration
+chunking:
+  small_chunk_size: 256
+  small_chunk_overlap: 32
+  parent_chunk_size: 1536
+  parent_chunk_overlap: 128
+
+# Retrieval configuration
+retrieval:
+  dense_top_k: 30
+  sparse_top_k: 30
+  rrf_k: 60
+  rerank_top_n: 7
+  max_parent_chunks: 5
+
+# Storage configuration
+storage:
+  chroma_path: "./data/chroma_db"
+  doc_store_path: "./data/doc_store.db"
+  bm25_index_path: "./data/bm25_index.pkl"
+  collection_name: "kms_default"
+
+# Ingestion configuration
+ingestion:
+  supported_extensions:
+    - ".md"
+    - ".pdf"
+    - ".txt"
+    - ".html"
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".java"
+    - ".go"
+    - ".rs"
+    - ".epub"
+  async_enabled: true
+  embed_batch_size: 10  # API 最大支持 10
+  chroma_batch_size: 256
+  max_upload_mb: 200
+  upload_tmp_dir: "./data/uploads"
+  job_poll_interval_ms: 1000

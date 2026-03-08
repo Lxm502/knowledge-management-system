@@ -1,0 +1,23 @@
+#!/bin/bash
+# KMS 服务器启动脚本
+# 使用方法：chmod +x start_server.sh && ./start_server.sh
+
+# 设置 PYTHONPATH
+export PYTHONPATH="$(cd "$(dirname "$0")" && pwd)/src"
+
+# 设置 HuggingFace 镜像（可选，加速国内下载）
+export HF_ENDPOINT="https://hf-mirror.com"
+
+# 设置日志级别（可选）
+# DEBUG - 显示调试信息（开发用）
+# INFO - 显示信息、警告和错误
+# WARNING - 只显示警告和错误（默认，推荐生产环境使用）
+# ERROR - 只显示错误
+export LOG_LEVEL="WARNING"
+
+# 启动服务器
+echo "正在启动 KMS 服务器..."
+echo "访问地址: http://127.0.0.1:8001"
+echo "日志级别: ${LOG_LEVEL}"
+
+uvicorn kms.api.app:app --host 0.0.0.0 --port 8001

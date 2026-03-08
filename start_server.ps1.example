@@ -1,0 +1,22 @@
+# KMS 服务器启动脚本
+# 使用方法：在 PowerShell 中运行 .\start_server.ps1
+
+# 设置 PYTHONPATH
+$env:PYTHONPATH = "$PSScriptRoot\src"
+
+# 设置 HuggingFace 镜像（可选，加速国内下载）
+$env:HF_ENDPOINT = "https://hf-mirror.com"
+
+# 设置日志级别（可选）
+# DEBUG - 显示所有日志（调试用）
+# INFO - 显示信息、警告和错误
+# WARNING - 只显示警告和错误（默认，推荐生产环境使用）
+# ERROR - 只显示错误
+# $env:LOG_LEVEL = "WARNING"
+
+# 启动服务器
+Write-Host "正在启动 KMS 服务器..." -ForegroundColor Green
+Write-Host "访问地址: http://127.0.0.1:8001" -ForegroundColor Cyan
+Write-Host "日志级别: $($env:LOG_LEVEL ?? 'WARNING')" -ForegroundColor Gray
+
+uvicorn kms.api.app:app --host 0.0.0.0 --port 8001
